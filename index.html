@@ -29,6 +29,7 @@
     body { background-color: var(--bg-surface); color: var(--text-main); height: 100vh; overflow-x: hidden; }
 
     .svg-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .role-hidden { display: none !important; }
 
     /* ==================== PANTALLA DE LOGIN ==================== */
     #login-screen {
@@ -81,7 +82,7 @@
 
     #login-error {
       display: none; background: #fef2f2; color: #991b1b; border: 2px solid #fecaca;
-      padding: 0.85rem; border-radius: var(--radius-md); font-size: 0.83rem; margin-bottom: 1.2rem;
+      padding: 0.85rem; border-radius: var(--radius-md); font-size: 0.81rem; margin-bottom: 1.2rem; line-height: 1.45;
     }
 
     /* ==================== PANEL PRINCIPAL INTRANET (BLANCO + LÍNEAS AZULES) ==================== */
@@ -123,7 +124,15 @@
     .user-avatar { width: 34px; height: 34px; background: var(--primary-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; color: #ffffff; flex-shrink: 0; }
     .user-details { overflow: hidden; }
     .user-details strong { display: block; font-size: 0.82rem; color: var(--primary-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .user-details span { font-size: 0.72rem; color: var(--text-muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-details span { font-size: 0.71rem; color: var(--text-muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .role-tag {
+      display: inline-block; margin-top: 4px; padding: 0.14rem 0.45rem;
+      background: #e0f2fe; border: 1px solid #7dd3fc; color: #0369a1;
+      border-radius: 4px; font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .role-tag-master {
+      background: #0f172a; border-color: #0284c7; color: #ffffff;
+    }
     
     .logout-btn {
       background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 0.4rem;
@@ -142,7 +151,17 @@
     .top-bar h2 { font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); letter-spacing: -0.5px; }
     .top-bar p { color: var(--text-muted); font-size: 0.88rem; margin-top: 0.25rem; }
 
-    .search-bar { width: 320px; position: relative; }
+    .top-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .site-link-pill {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.62rem 1rem; border-radius: 20px;
+      background: #f0f9ff; color: var(--primary-blue);
+      border: 2px solid var(--line-blue); font-size: 0.82rem; font-weight: 700;
+      text-decoration: none; transition: all 0.2s ease;
+    }
+    .site-link-pill:hover { background: var(--primary-blue); color: #ffffff; }
+
+    .search-bar { width: 290px; position: relative; }
     .search-bar input {
       width: 100%; padding: 0.68rem 1rem 0.68rem 2.4rem; border-radius: 20px;
       border: 2px solid var(--line-blue); outline: none; background: #ffffff;
@@ -153,7 +172,7 @@
 
     /* Grid y Tarjetas con línea azul marcada */
     .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-    .dashboard-grid.single-view { grid-template-columns: 1fr; max-width: 900px; }
+    .dashboard-grid.single-view { grid-template-columns: 1fr; max-width: 960px; }
     .card {
       background: var(--card-bg); border-radius: var(--radius-lg); padding: 1.5rem;
       border: 2px solid var(--line-soft);
@@ -161,12 +180,13 @@
       box-shadow: var(--shadow-sm);
       transition: box-shadow 0.2s ease, border-color 0.2s ease; display: flex; flex-direction: column;
     }
+    .card-full { grid-column: 1 / -1; }
     .card:hover { box-shadow: var(--shadow-md); border-color: var(--line-blue); }
     .card.hidden-section { display: none; }
     .card-title {
       font-size: 1.05rem; font-weight: 700; margin-bottom: 1.2rem; padding-bottom: 0.65rem;
       border-bottom: 2px solid var(--line-soft);
-      color: var(--primary-dark); display: flex; align-items: center; justify-content: space-between;
+      color: var(--primary-dark); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
     }
     .card-title-left { display: flex; align-items: center; gap: 0.6rem; }
 
@@ -193,13 +213,46 @@
       font-weight: 700; font-size: 0.75rem; padding: 0.35rem 0.65rem; border-radius: 6px; white-space: nowrap; text-align: center;
     }
 
-    /* Tabla Directorio con líneas azules */
+    /* Tabla Directorio y Panel Maestro con líneas azules */
+    .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th { text-align: left; padding: 0.7rem; color: var(--primary-dark); border-bottom: 2px solid var(--line-blue); font-weight: 700; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.5px; }
-    td { padding: 0.7rem; border-bottom: 1.5px solid var(--line-soft); color: var(--text-main); }
+    td { padding: 0.7rem; border-bottom: 1.5px solid var(--line-soft); color: var(--text-main); vertical-align: middle; }
     tr:last-child td { border-bottom: none; }
     .badge { padding: 0.24rem 0.65rem; border-radius: 20px; font-size: 0.74rem; background: #e0f2fe; border: 1px solid #7dd3fc; color: #0369a1; font-weight: 600; display: inline-block; }
     .badge-warn { background: #fef3c7; border-color: #fcd34d; color: #b45309; }
+    .badge-ok { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .badge-suspended { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+
+    /* Controles del Panel Maestro */
+    .master-form-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 0.75rem;
+      align-items: end; margin-bottom: 1.15rem; padding: 1rem;
+      background: #f8fafc; border: 2px solid var(--line-soft); border-left: 4px solid var(--line-blue);
+      border-radius: var(--radius-md);
+    }
+    .master-form-grid .input-group { margin-bottom: 0; }
+    .master-form-grid input, .master-form-grid select { padding: 0.62rem 0.75rem; font-size: 0.84rem; }
+    .btn-inline {
+      padding: 0.65rem 1rem; border-radius: var(--radius-md); border: none;
+      font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .btn-add { background: var(--primary-blue); color: #ffffff; }
+    .btn-add:hover { background: var(--primary-hover); }
+    .btn-reset { background: #ffffff; color: var(--primary-dark); border: 1.5px solid var(--line-blue); }
+    .btn-reset:hover { background: #f0f9ff; }
+    .btn-mini {
+      padding: 0.35rem 0.6rem; border-radius: 6px; border: 1.5px solid var(--line-soft);
+      background: #ffffff; color: var(--text-main); font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-mini:hover { border-color: var(--line-blue); background: #f0f9ff; }
+    .btn-mini-danger { border-color: #fca5a5; color: #991b1b; }
+    .btn-mini-danger:hover { background: #fef2f2; }
+    .role-select-mini {
+      padding: 0.32rem 0.5rem; border-radius: 6px; border: 1.5px solid var(--line-soft);
+      font-size: 0.76rem; font-weight: 600; background: #ffffff; color: var(--text-main);
+    }
+    .action-group { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 
     /* Tickets y Buzón */
     .action-btn {
@@ -233,10 +286,14 @@
     .modal-close { background: none; border: none; font-size: 1.25rem; cursor: pointer; color: var(--text-muted); }
     .modal-body { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.5rem; }
 
+    @media (max-width: 1050px) {
+      .master-form-grid { grid-template-columns: 1fr 1fr; }
+    }
     @media (max-width: 900px) {
       #app-container { grid-template-columns: 1fr; }
       aside { display: none; }
       .dashboard-grid { grid-template-columns: 1fr; }
+      .master-form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -252,8 +309,13 @@
       </div>
       
       <div id="login-error">
-        <strong>Acceso Denegado:</strong> Correo o contraseña incorrectos.<br>
-        <small style="color: #666; margin-top: 4px; display: block;">Demo: <b>braulio@procesanetwork.com</b> / <b>1234</b></small>
+        <strong>Acceso Denegado:</strong> Verifica tus datos o el estado de tu cuenta.<br>
+        <small style="color: #666; margin-top: 4px; display: block;">
+          <b>Cuentas demo (pass: 1234):</b><br>
+          • Usuario Maestro: <b>maestro@procesanetwork.com</b><br>
+          • Admin: <b>admin@procesanetwork.com</b> | TI: <b>braulio@procesanetwork.com</b><br>
+          • Operaciones: <b>andres@procesanetwork.com</b>
+        </small>
       </div>
 
       <form id="loginForm">
@@ -283,49 +345,55 @@
       </div>
       
       <ul class="nav-menu" id="navMenu">
-        <li class="nav-item active" data-filter="all">
+        <li class="nav-item active" data-filter="all" data-roles="maestro,admin,ti,operaciones">
           <button type="button">
             <svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
             <span>Inicio (Resumen)</span>
           </button>
         </li>
-        <li class="nav-item" data-filter="links">
+        <li class="nav-item" data-filter="master" data-roles="maestro">
+          <button type="button">
+            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Control Maestro</span>
+          </button>
+        </li>
+        <li class="nav-item" data-filter="links" data-roles="maestro,admin,ti,operaciones">
           <button type="button">
             <svg class="svg-icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             <span>Enlaces Rápidos</span>
           </button>
         </li>
-        <li class="nav-item" data-filter="docs">
+        <li class="nav-item" data-filter="docs" data-roles="maestro,admin,ti">
           <button type="button">
             <svg class="svg-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
             <span>Documentos</span>
           </button>
         </li>
-        <li class="nav-item" data-filter="directory">
+        <li class="nav-item" data-filter="directory" data-roles="maestro,admin,ti,operaciones">
           <button type="button">
             <svg class="svg-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             <span>Directorio</span>
           </button>
         </li>
-        <li class="nav-item" data-filter="calendar">
+        <li class="nav-item" data-filter="calendar" data-roles="maestro,admin,ti,operaciones">
           <button type="button">
             <svg class="svg-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             <span>Calendario y Avisos</span>
           </button>
         </li>
-        <li class="nav-item" data-filter="birthdays">
+        <li class="nav-item" data-filter="birthdays" data-roles="maestro,admin,ti,operaciones">
           <button type="button">
             <svg class="svg-icon" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/></svg>
             <span>Cumpleaños</span>
           </button>
         </li>
-        <li class="nav-item" data-filter="support">
+        <li class="nav-item" data-filter="support" data-roles="maestro,admin,ti">
           <button type="button">
             <svg class="svg-icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
             <span>Soporte / TI</span>
           </button>
         </li>
-        <li class="nav-item" data-filter="mailbox">
+        <li class="nav-item" data-filter="mailbox" data-roles="maestro,admin,operaciones">
           <button type="button">
             <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             <span>Buzón Interno</span>
@@ -340,6 +408,7 @@
             <div class="user-details">
               <strong id="userName">Usuario</strong>
               <span id="activeUserEmail">usuario@procesanetwork.com</span>
+              <div class="role-tag" id="userRoleBadge">Rol: General</div>
             </div>
           </div>
           <button type="button" class="logout-btn" id="logoutBtn" title="Cerrar sesión">
@@ -356,18 +425,77 @@
           <h2 id="viewTitle">Intranet Procesa Network</h2>
           <p id="viewSubtitle">Portal interno de herramientas, documentos, directorio y soporte operativo.</p>
         </div>
-        <div class="search-bar">
-          <span class="search-icon">
-            <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          </span>
-          <input type="text" id="globalSearch" placeholder="Buscar herramientas, áreas, documentos...">
+        <div class="top-actions">
+          <a href="https://www.procesanetwork.com/index.html#home" target="_blank" rel="noopener noreferrer" class="site-link-pill">
+            <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>ProcesaNetwork.com</span>
+          </a>
+          <div class="search-bar">
+            <span class="search-icon">
+              <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            </span>
+            <input type="text" id="globalSearch" placeholder="Buscar herramientas, áreas, documentos...">
+          </div>
         </div>
       </div>
 
       <div class="dashboard-grid" id="dashboardGrid">
 
+        <!-- Tarjeta Exclusiva Usuario Maestro: Control Maestro de Accesos -->
+        <div class="card card-full" data-section="master" data-roles="maestro">
+          <div class="card-title">
+            <div class="card-title-left">
+              <svg class="svg-icon" style="color: var(--primary-blue);" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Panel Maestro de Usuarios y Permisos</span>
+            </div>
+            <button type="button" class="btn-inline btn-reset" id="resetUsersBtn">Restablecer por Defecto</button>
+          </div>
+
+          <form class="master-form-grid" id="addUserForm">
+            <div class="input-group">
+              <label>Nombre</label>
+              <input type="text" id="newUserName" placeholder="Ej. Carla" required>
+            </div>
+            <div class="input-group">
+              <label>Correo</label>
+              <input type="email" id="newUserEmail" placeholder="carla@procesanetwork.com" required>
+            </div>
+            <div class="input-group">
+              <label>Contraseña</label>
+              <input type="text" id="newUserPass" value="1234" required>
+            </div>
+            <div class="input-group">
+              <label>Rol Asignado</label>
+              <select id="newUserRole">
+                <option value="operaciones">Operaciones</option>
+                <option value="ti">Soporte / TI</option>
+                <option value="admin">Administrador</option>
+                <option value="maestro">Usuario Maestro</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-inline btn-add">+ Dar Acceso</button>
+          </form>
+
+          <div id="master-alert" class="success-alert">Cambios de acceso guardados correctamente.</div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Usuario</th>
+                  <th>Correo</th>
+                  <th>Rol</th>
+                  <th>Estado</th>
+                  <th>Acciones del Maestro</th>
+                </tr>
+              </thead>
+              <tbody id="masterUsersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
         <!-- Tarjeta 1: Enlaces Rápidos -->
-        <div class="card" data-section="links">
+        <div class="card" data-section="links" data-roles="maestro,admin,ti,operaciones">
           <div class="card-title">
             <div class="card-title-left">
               <svg class="svg-icon" style="color: var(--primary-blue);" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
@@ -375,7 +503,7 @@
             </div>
           </div>
           <div class="doc-grid">
-            <a href="https://gruponetwork.mx" target="_blank" class="link-btn searchable-item">
+            <a href="https://www.procesanetwork.com/index.html#home" target="_blank" rel="noopener noreferrer" class="link-btn searchable-item">
               <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               <span>Sitio Oficial Corporativo</span>
             </a>
@@ -394,8 +522,8 @@
           </div>
         </div>
         
-        <!-- Tarjeta 2: Documentos -->
-        <div class="card" data-section="docs">
+        <!-- Tarjeta 2: Documentos (Maestro, Admin y TI) -->
+        <div class="card" data-section="docs" data-roles="maestro,admin,ti">
           <div class="card-title">
             <div class="card-title-left">
               <svg class="svg-icon" style="color: var(--primary-blue);" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
@@ -423,48 +551,50 @@
         </div>
 
         <!-- Tarjeta 3: Directorio Adaptado -->
-        <div class="card" data-section="directory">
+        <div class="card" data-section="directory" data-roles="maestro,admin,ti,operaciones">
           <div class="card-title">
             <div class="card-title-left">
               <svg class="svg-icon" style="color: var(--primary-blue);" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               <span>Directorio de Áreas</span>
             </div>
           </div>
-          <table>
-            <thead>
-              <tr>
-                <th>Área</th>
-                <th>Contacto</th>
-                <th>Canal / Correo</th>
-              </tr>
-            </thead>
-            <tbody id="directoryBody">
-              <tr class="searchable-item">
-                <td><strong>Sistemas / TI</strong></td>
-                <td>Soporte Interno</td>
-                <td><span class="badge">soporte@procesanetwork.com</span></td>
-              </tr>
-              <tr class="searchable-item">
-                <td><strong>Administración / Facturación</strong></td>
-                <td>Braulio / Admin</td>
-                <td><span class="badge">admin@procesanetwork.com</span></td>
-              </tr>
-              <tr class="searchable-item">
-                <td><strong>Operaciones / Proyectos</strong></td>
-                <td>Andrés / Fer</td>
-                <td><span class="badge">operaciones@procesanetwork.com</span></td>
-              </tr>
-              <tr class="searchable-item">
-                <td><strong>Dirección General</strong></td>
-                <td>Gerencia</td>
-                <td><span class="badge">direccion@procesanetwork.com</span></td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Área</th>
+                  <th>Contacto</th>
+                  <th>Canal / Correo</th>
+                </tr>
+              </thead>
+              <tbody id="directoryBody">
+                <tr class="searchable-item">
+                  <td><strong>Sistemas / TI</strong></td>
+                  <td>Soporte Interno</td>
+                  <td><span class="badge">soporte@procesanetwork.com</span></td>
+                </tr>
+                <tr class="searchable-item">
+                  <td><strong>Administración / Facturación</strong></td>
+                  <td>Braulio / Admin</td>
+                  <td><span class="badge">admin@procesanetwork.com</span></td>
+                </tr>
+                <tr class="searchable-item">
+                  <td><strong>Operaciones / Proyectos</strong></td>
+                  <td>Andrés / Fer</td>
+                  <td><span class="badge">operaciones@procesanetwork.com</span></td>
+                </tr>
+                <tr class="searchable-item">
+                  <td><strong>Dirección General</strong></td>
+                  <td>Gerencia</td>
+                  <td><span class="badge">direccion@procesanetwork.com</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <!-- Tarjeta 4: Calendario y Avisos -->
-        <div class="card" data-section="calendar">
+        <div class="card" data-section="calendar" data-roles="maestro,admin,ti,operaciones">
           <div class="card-title">
             <div class="card-title-left">
               <svg class="svg-icon" style="color: var(--primary-blue);" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -497,7 +627,7 @@
         </div>
 
         <!-- Tarjeta 5: Cumpleaños del Mes -->
-        <div class="card" data-section="birthdays">
+        <div class="card" data-section="birthdays" data-roles="maestro,admin,ti,operaciones">
           <div class="card-title">
             <div class="card-title-left">
               <svg class="svg-icon" style="color: var(--primary-blue);" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/></svg>
@@ -529,8 +659,8 @@
           </div>
         </div>
 
-        <!-- Tarjeta 6: Soporte / TI -->
-        <div class="card" data-section="support">
+        <!-- Tarjeta 6: Soporte / TI (Maestro, Admin y TI) -->
+        <div class="card" data-section="support" data-roles="maestro,admin,ti">
           <div class="card-title">
             <div class="card-title-left">
               <svg class="svg-icon" style="color: var(--primary-blue);" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
@@ -567,8 +697,8 @@
           </div>
         </div>
 
-        <!-- Tarjeta 7: Buzón de Sugerencias -->
-        <div class="card" data-section="mailbox">
+        <!-- Tarjeta 7: Buzón de Sugerencias (Maestro, Admin y Operaciones) -->
+        <div class="card" data-section="mailbox" data-roles="maestro,admin,operaciones">
           <div class="card-title">
             <div class="card-title-left">
               <svg class="svg-icon" style="color: var(--primary-blue);" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -615,15 +745,44 @@
     </div>
   </div>
 
-  <!-- SCRIPT LÓGICO -->
+  <!-- SCRIPT LÓGICO CON USUARIO MAESTRO Y CONTROL DE ROLES -->
   <script>
-    const usuariosValidos = [
-      { email: "admin@procesanetwork.com", pass: "1234", nombre: "Administrador" },
-      { email: "braulio@procesanetwork.com", pass: "1234", nombre: "Braulio" },
-      { email: "andres@procesanetwork.com", pass: "1234", nombre: "Andrés" },
-      { email: "fer@procesanetwork.com", pass: "1234", nombre: "Fer" },
-      { email: "jefe@procesanetwork.com", pass: "1234", nombre: "Dirección General" }
+    const STORAGE_KEY = "procesa_intranet_usuarios_v1";
+
+    const usuariosPorDefecto = [
+      { email: "maestro@procesanetwork.com", pass: "1234", nombre: "Usuario Maestro", rol: "maestro", estado: "activo", esMaestroBase: true },
+      { email: "admin@procesanetwork.com", pass: "1234", nombre: "Administrador", rol: "admin", estado: "activo" },
+      { email: "jefe@procesanetwork.com", pass: "1234", nombre: "Dirección General", rol: "admin", estado: "activo" },
+      { email: "braulio@procesanetwork.com", pass: "1234", nombre: "Braulio", rol: "ti", estado: "activo" },
+      { email: "andres@procesanetwork.com", pass: "1234", nombre: "Andrés", rol: "operaciones", estado: "activo" },
+      { email: "fer@procesanetwork.com", pass: "1234", nombre: "Fer", rol: "operaciones", estado: "activo" }
     ];
+
+    const etiquetasRol = {
+      maestro: "Usuario Maestro",
+      admin: "Admin / Total",
+      ti: "Soporte / TI",
+      operaciones: "Operaciones"
+    };
+
+    function cargarUsuarios() {
+      try {
+        const guardado = localStorage.getItem(STORAGE_KEY);
+        if (guardado) {
+          const parsed = JSON.parse(guardado);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(usuariosPorDefecto));
+      return JSON.parse(JSON.stringify(usuariosPorDefecto));
+    }
+
+    let usuariosValidos = cargarUsuarios();
+    let sesionActual = null;
+
+    function guardarUsuarios() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(usuariosValidos));
+    }
 
     const loginForm = document.getElementById('loginForm');
     const loginError = document.getElementById('login-error');
@@ -632,17 +791,195 @@
     const activeUserEmail = document.getElementById('activeUserEmail');
     const userName = document.getElementById('userName');
     const userAvatar = document.getElementById('userAvatar');
+    const userRoleBadge = document.getElementById('userRoleBadge');
     const btnText = document.getElementById('btnText');
     const btnSpinner = document.getElementById('btnSpinner');
 
-    // Login
+    const navItems = document.querySelectorAll('#navMenu .nav-item');
+    const cards = document.querySelectorAll('.dashboard-grid .card');
+    const dashboardGrid = document.getElementById('dashboardGrid');
+    const viewTitle = document.getElementById('viewTitle');
+    const viewSubtitle = document.getElementById('viewSubtitle');
+
+    const titulosVista = {
+      all: { t: "Intranet Procesa Network", s: "Portal interno de herramientas, documentos, directorio y soporte operativo." },
+      master: { t: "Control Maestro de Accesos", s: "Administración de usuarios, roles y estados de acceso en la intranet." },
+      links: { t: "Enlaces y Sistemas Diarios", s: "Accesos directos a plataformas corporativas y correo web." },
+      docs: { t: "Repositorio de Documentos", s: "Formatos oficiales, manuales y plantillas autorizadas." },
+      directory: { t: "Directorio Corporativo", s: "Canales de contacto y responsables por departamento." },
+      calendar: { t: "Calendario y Avisos Internos", s: "Fechas clave, juntas y mantenimientos programados." },
+      birthdays: { t: "Cumpleaños del Mes", s: "Celebraciones y fechas especiales del equipo." },
+      support: { t: "Mesa de Ayuda y Soporte TI", s: "Registro y seguimiento de incidencias técnicas." },
+      mailbox: { t: "Buzón de Sugerencias", s: "Espacio abierto para propuestas y mejora continua." }
+    };
+
+    function aplicarPermisosPorRol(rolActivo) {
+      navItems.forEach(item => {
+        const permitidos = (item.getAttribute('data-roles') || '').split(',');
+        if (permitidos.includes(rolActivo)) {
+          item.classList.remove('role-hidden');
+        } else {
+          item.classList.add('role-hidden');
+        }
+        item.classList.remove('active');
+      });
+
+      const inicioTab = document.querySelector('#navMenu .nav-item[data-filter="all"]');
+      if (inicioTab) inicioTab.classList.add('active');
+
+      dashboardGrid.classList.remove('single-view');
+      viewTitle.textContent = titulosVista.all.t;
+      viewSubtitle.textContent = titulosVista.all.s;
+
+      cards.forEach(card => {
+        card.classList.remove('hidden-section');
+        const permitidos = (card.getAttribute('data-roles') || '').split(',');
+        if (permitidos.includes(rolActivo)) {
+          card.classList.remove('role-hidden');
+        } else {
+          card.classList.add('role-hidden');
+        }
+      });
+
+      if (rolActivo === 'maestro') {
+        renderTablaMaestro();
+      }
+    }
+
+    // ==================== PANEL USUARIO MAESTRO ====================
+    const masterUsersBody = document.getElementById('masterUsersBody');
+    const masterAlert = document.getElementById('master-alert');
+
+    function mostrarAvisoMaestro(texto) {
+      masterAlert.textContent = texto;
+      masterAlert.style.display = 'block';
+      setTimeout(() => { masterAlert.style.display = 'none'; }, 3500);
+    }
+
+    function renderTablaMaestro() {
+      if (!masterUsersBody) return;
+      masterUsersBody.innerHTML = '';
+
+      usuariosValidos.forEach((u, idx) => {
+        const tr = document.createElement('tr');
+        const estaSuspendido = u.estado === 'suspendido';
+        const badgeEstado = estaSuspendido
+          ? '<span class="badge badge-suspended">Suspendido</span>'
+          : '<span class="badge badge-ok">Activo</span>';
+
+        const botonEstado = u.esMaestroBase
+          ? '<button type="button" class="btn-mini" disabled title="Cuenta maestra principal protegida">Protegida</button>'
+          : `<button type="button" class="btn-mini" onclick="toggleEstadoUsuario(${idx})">${estaSuspendido ? 'Activar' : 'Suspender'}</button>`;
+
+        const botonEliminar = u.esMaestroBase
+          ? ''
+          : `<button type="button" class="btn-mini btn-mini-danger" onclick="eliminarUsuario(${idx})">Eliminar</button>`;
+
+        tr.innerHTML = `
+          <td><strong>${u.nombre}</strong></td>
+          <td>${u.email}</td>
+          <td>
+            <select class="role-select-mini" onchange="cambiarRolUsuario(${idx}, this.value)" ${u.esMaestroBase ? 'disabled' : ''}>
+              <option value="operaciones" ${u.rol === 'operaciones' ? 'selected' : ''}>Operaciones</option>
+              <option value="ti" ${u.rol === 'ti' ? 'selected' : ''}>Soporte / TI</option>
+              <option value="admin" ${u.rol === 'admin' ? 'selected' : ''}>Administrador</option>
+              <option value="maestro" ${u.rol === 'maestro' ? 'selected' : ''}>Usuario Maestro</option>
+            </select>
+          </td>
+          <td>${badgeEstado}</td>
+          <td>
+            <div class="action-group">
+              ${botonEstado}
+              ${botonEliminar}
+            </div>
+          </td>
+        `;
+        masterUsersBody.appendChild(tr);
+      });
+    }
+
+    window.toggleEstadoUsuario = function(idx) {
+      const target = usuariosValidos[idx];
+      if (!target || target.esMaestroBase) return;
+      target.estado = target.estado === 'suspendido' ? 'activo' : 'suspendido';
+      guardarUsuarios();
+      renderTablaMaestro();
+      mostrarAvisoMaestro(`Estado de ${target.nombre} actualizado a: ${target.estado.toUpperCase()}.`);
+    };
+
+    window.cambiarRolUsuario = function(idx, nuevoRol) {
+      const target = usuariosValidos[idx];
+      if (!target || target.esMaestroBase) return;
+      target.rol = nuevoRol;
+      guardarUsuarios();
+      renderTablaMaestro();
+      mostrarAvisoMaestro(`Rol de ${target.nombre} cambiado a: ${etiquetasRol[nuevoRol] || nuevoRol}.`);
+    };
+
+    window.eliminarUsuario = function(idx) {
+      const target = usuariosValidos[idx];
+      if (!target || target.esMaestroBase) return;
+      if (sesionActual && sesionActual.email === target.email) {
+        alert("No puedes eliminar tu propia sesión activa desde aquí.");
+        return;
+      }
+      const nombreEliminado = target.nombre;
+      usuariosValidos.splice(idx, 1);
+      guardarUsuarios();
+      renderTablaMaestro();
+      mostrarAvisoMaestro(`Usuario ${nombreEliminado} eliminado del sistema.`);
+    };
+
+    document.getElementById('addUserForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('newUserName').value.trim();
+      const email = document.getElementById('newUserEmail').value.toLowerCase().trim();
+      const pass = document.getElementById('newUserPass').value.trim() || "1234";
+      const rol = document.getElementById('newUserRole').value;
+
+      if (!nombre || !email) return;
+
+      const existente = usuariosValidos.find(u => u.email === email);
+      if (existente) {
+        existente.nombre = nombre;
+        existente.pass = pass;
+        existente.rol = rol;
+        existente.estado = 'activo';
+        mostrarAvisoMaestro(`Usuario existente ${email} actualizado.`);
+      } else {
+        usuariosValidos.push({ email, pass, nombre, rol, estado: 'activo' });
+        mostrarAvisoMaestro(`Nuevo acceso creado para ${nombre} (${etiquetasRol[rol]}).`);
+      }
+
+      guardarUsuarios();
+      renderTablaMaestro();
+      this.reset();
+      document.getElementById('newUserPass').value = "1234";
+    });
+
+    document.getElementById('resetUsersBtn').addEventListener('click', function() {
+      usuariosValidos = JSON.parse(JSON.stringify(usuariosPorDefecto));
+      guardarUsuarios();
+      renderTablaMaestro();
+      mostrarAvisoMaestro("Lista de usuarios restablecida a los valores por defecto.");
+    });
+
+    // ==================== LOGIN ====================
     loginForm.addEventListener('submit', function(e) {
       e.preventDefault();
+      usuariosValidos = cargarUsuarios();
       const emailInput = document.getElementById('userEmail').value.toLowerCase().trim();
       const passInput = document.getElementById('userPass').value;
       const usuarioEncontrado = usuariosValidos.find(u => u.email === emailInput && u.pass === passInput);
 
+      if (usuarioEncontrado && usuarioEncontrado.estado === 'suspendido') {
+        loginError.innerHTML = `<strong>Acceso Suspendido:</strong> El usuario <b>${usuarioEncontrado.email}</b> tiene su acceso deshabilitado por el Usuario Maestro.`;
+        loginError.style.display = 'block';
+        return;
+      }
+
       if (usuarioEncontrado) {
+        sesionActual = usuarioEncontrado;
         loginError.style.display = 'none';
         btnText.textContent = "Verificando...";
         btnSpinner.style.display = 'inline-block';
@@ -657,17 +994,28 @@
             activeUserEmail.textContent = usuarioEncontrado.email;
             userName.textContent = usuarioEncontrado.nombre;
             userAvatar.textContent = usuarioEncontrado.nombre.charAt(0).toUpperCase();
+            userRoleBadge.textContent = "Rol: " + (etiquetasRol[usuarioEncontrado.rol] || usuarioEncontrado.rol);
+            if (usuarioEncontrado.rol === 'maestro') {
+              userRoleBadge.classList.add('role-tag-master');
+            } else {
+              userRoleBadge.classList.remove('role-tag-master');
+            }
+
+            aplicarPermisosPorRol(usuarioEncontrado.rol);
+
             btnText.textContent = "Iniciar Sesión";
             btnSpinner.style.display = 'none';
           }, 400);
         }, 800);
       } else {
+        loginError.innerHTML = `<strong>Acceso Denegado:</strong> Correo o contraseña incorrectos.<br><small style="color: #666; margin-top: 4px; display: block;"><b>Cuentas demo (pass: 1234):</b><br>• Usuario Maestro: <b>maestro@procesanetwork.com</b><br>• Admin: <b>admin@procesanetwork.com</b> | TI: <b>braulio@procesanetwork.com</b><br>• Operaciones: <b>andres@procesanetwork.com</b></small>`;
         loginError.style.display = 'block';
       }
     });
 
     // Cerrar Sesión
     document.getElementById('logoutBtn').addEventListener('click', () => {
+      sesionActual = null;
       appContainer.classList.remove('fade-in');
       setTimeout(() => {
         appContainer.style.display = 'none';
@@ -678,23 +1026,6 @@
     });
 
     // Navegación del Menú Lateral
-    const navItems = document.querySelectorAll('#navMenu .nav-item');
-    const cards = document.querySelectorAll('.dashboard-grid .card');
-    const dashboardGrid = document.getElementById('dashboardGrid');
-    const viewTitle = document.getElementById('viewTitle');
-    const viewSubtitle = document.getElementById('viewSubtitle');
-
-    const titulosVista = {
-      all: { t: "Intranet Procesa Network", s: "Portal interno de herramientas, documentos, directorio y soporte operativo." },
-      links: { t: "Enlaces y Sistemas Diarios", s: "Accesos directos a plataformas corporativas y correo web." },
-      docs: { t: "Repositorio de Documentos", s: "Formatos oficiales, manuales y plantillas autorizadas." },
-      directory: { t: "Directorio Corporativo", s: "Canales de contacto y responsables por departamento." },
-      calendar: { t: "Calendario y Avisos Internos", s: "Fechas clave, juntas y mantenimientos programados." },
-      birthdays: { t: "Cumpleaños del Mes", s: "Celebraciones y fechas especiales del equipo." },
-      support: { t: "Mesa de Ayuda y Soporte TI", s: "Registro y seguimiento de incidencias técnicas." },
-      mailbox: { t: "Buzón de Sugerencias", s: "Espacio abierto para propuestas y mejora continua." }
-    };
-
     navItems.forEach(item => {
       item.addEventListener('click', () => {
         navItems.forEach(n => n.classList.remove('active'));
